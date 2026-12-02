@@ -3,7 +3,13 @@
 Description=Copia de seguridad de la base de datos {{ bd_nombre }}
 Wants=network-online.target
 After=network-online.target
+# Como mucho 5 intentos seguidos
+StartLimitIntervalSec=10min
+StartLimitBurst=5
 
 [Service]
 Type=oneshot
 ExecStart=/usr/local/sbin/copia-bd
+# Si bd todavía no está lista (por ejemplo, al arrancar el escenario), se reintenta
+Restart=on-failure
+RestartSec=30s

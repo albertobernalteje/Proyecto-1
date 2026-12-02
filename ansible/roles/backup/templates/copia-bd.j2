@@ -6,6 +6,8 @@ umask 077
 
 dir={{ backup_dir }}
 copia="$dir/{{ bd_nombre }}-$(date +%Y%m%d-%H%M%S).sql.gz"
+# Si la copia falla, no se deja el temporal a medias
+trap 'rm -f "$copia.tmp"' EXIT
 
 # Se escribe en un temporal y se renombra al terminar: nunca queda una copia a medias
 mariadb-dump --defaults-extra-file={{ backup_cnf }} --single-transaction {{ bd_nombre }} \
